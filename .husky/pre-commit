@@ -1,0 +1,13 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "Running linters..."
+
+pnpm lint
+
+if [ $? -ne 0 ]; then
+  echo "❌ Lint check failed. Please fix the issues and try again."
+  exit 1
+fi
+
+echo "✅ All checks passed!"
