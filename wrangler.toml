@@ -1,0 +1,13 @@
+name = "la-pac-de-juju-et-clochette"
+compatibility_date = "2024-01-01"
+
+# Configuration du KV namespace pour stocker les logs de panne
+[[kv_namespaces]]
+binding = "FAIL_LOGS"
+id = "FAIL_LOGS_ID"  # À remplacer lors du déploiement avec : wrangler kv:namespace create "FAIL_LOGS"
+
+# Pour le développement local
+[env.development.kv_namespaces]
+[[env.development.kv_namespaces]]
+binding = "FAIL_LOGS"
+preview_id = "FAIL_LOGS_PREVIEW_ID"  # À remplacer avec : wrangler kv:namespace create "FAIL_LOGS" --preview
